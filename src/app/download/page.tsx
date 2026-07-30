@@ -66,10 +66,14 @@ export default function DownloadPage() {
             <h2>Install safely</h2>
             <p>
               Download only from this page or the official
-              codekapil087/ghar-energy-tools GitHub repository. The APK is
+              codekapil087/ghar-energy-tools GitHub release. The APK is
               cryptographically signed so Android can verify future updates
-              come from the same publisher.
+              come from the same publisher. Its SHA-256 fingerprint is shown
+              below for independent verification.
             </p>
+            <code className="apk-hash">
+              8B0015B5BC9F15F9E5C46551476C4C3D6FDC29DA2B969FA56028A0D6B4FF754D
+            </code>
             <ol>
               <li>Download the APK and open it from your Downloads folder.</li>
               <li>Allow installs from this browser if Android asks.</li>

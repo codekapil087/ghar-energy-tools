@@ -2066,6 +2066,20 @@ button {
   padding-left: 20px;
 }
 
+.apk-hash {
+  display: block;
+  max-width: 100%;
+  margin: 14px 0 18px;
+  padding: 11px 12px;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+  border: 1px solid #e5d8ba;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
 @media (max-width: 980px) {
   .desktop-nav {
     display: none;

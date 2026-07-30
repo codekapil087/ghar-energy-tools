@@ -1,6 +1,6 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
-import { rm } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const isWindows = process.platform === "win32";
@@ -10,6 +10,8 @@ const executable = isWindows
 const args = isWindows
   ? ["/d", "/s", "/c", "node_modules\\.bin\\vinext.cmd build"]
   : ["build"];
+const nextEnvPath = join(process.cwd(), "next-env.d.ts");
+const originalNextEnv = await readFile(nextEnvPath, "utf8");
 
 const result = spawnSync(executable, args, {
   cwd: process.cwd(),
@@ -21,6 +23,8 @@ const result = spawnSync(executable, args, {
   stdio: "inherit",
   shell: false
 });
+
+await writeFile(nextEnvPath, originalNextEnv, "utf8");
 
 if (result.error) {
   throw result.error;

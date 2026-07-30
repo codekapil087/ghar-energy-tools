@@ -52,6 +52,14 @@ if (!downloadPage.includes("ghar-energy-tools.apk")) {
   throw new Error("Download page is missing the official APK link.");
 }
 
+if (
+  !downloadPage.includes(
+    "8B0015B5BC9F15F9E5C46551476C4C3D6FDC29DA2B969FA56028A0D6B4FF754D"
+  )
+) {
+  throw new Error("Download page is missing the verified APK SHA-256.");
+}
+
 const apkWorkflow = await stat(".github/workflows/android-release.yml");
 if (!apkWorkflow.isFile()) {
   throw new Error("Signed APK workflow is missing.");
