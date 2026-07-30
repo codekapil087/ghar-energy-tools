@@ -11,6 +11,7 @@ export default defineConfig([
     "coverage/**",
     "dist/**",
     "out/**",
+    ".wrangler/**",
     "android/app/src/main/assets/**",
     "android/**/build/**"
   ])

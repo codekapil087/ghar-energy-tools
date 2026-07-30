@@ -31,6 +31,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.4.2",
+    "@cloudflare/vite-plugin": "^1.48.0",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
@@ -49,5 +50,6 @@
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "type": "module"
 }

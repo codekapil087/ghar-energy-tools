@@ -30,9 +30,15 @@ if (result.status !== 0) {
   process.exit(result.status ?? 1);
 }
 
-const serverEntry = join("dist", "server", "index.mjs");
-if (!existsSync(serverEntry)) {
-  throw new Error(`Sites build is missing ${serverEntry}.`);
+const serverEntries = [
+  join("dist", "server", "index.js"),
+  join("dist", "server", "index.mjs")
+];
+const serverEntry = serverEntries.find((path) => existsSync(path));
+if (!serverEntry) {
+  throw new Error(
+    `Sites build is missing a server entry (${serverEntries.join(" or ")}).`
+  );
 }
 
 // vinext and Next.js generate incompatible route helper types in the same
