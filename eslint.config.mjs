@@ -10,6 +10,8 @@ export default defineConfig([
     "node_modules/**",
     "coverage/**",
     "dist/**",
-    "out/**"
+    "out/**",
+    "android/app/src/main/assets/**",
+    "android/**/build/**"
   ])
 ]);

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,6 +8,13 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "http://localhost:3000";
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f5132"
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -37,6 +44,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ghar Energy Tools",
     description: "Free home-energy calculators made for India."
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Ghar Energy Tools"
+  },
+  formatDetection: {
+    telephone: false
   }
 };
 
