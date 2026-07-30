@@ -1,0 +1,43 @@
+import { spawnSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { rm } from "node:fs/promises";
+import { join } from "node:path";
+
+const isWindows = process.platform === "win32";
+const executable = isWindows
+  ? process.env.ComSpec || "C:\\Windows\\System32\\cmd.exe"
+  : join("node_modules", ".bin", "vinext");
+const args = isWindows
+  ? ["/d", "/s", "/c", "node_modules\\.bin\\vinext.cmd build"]
+  : ["build"];
+
+const result = spawnSync(executable, args, {
+  cwd: process.cwd(),
+  env: {
+    ...process.env,
+    NODE_ENV: "production",
+    VINEXT_BUILD: "1"
+  },
+  stdio: "inherit",
+  shell: false
+});
+
+if (result.error) {
+  throw result.error;
+}
+
+if (result.status !== 0) {
+  process.exit(result.status ?? 1);
+}
+
+const serverEntry = join("dist", "server", "index.mjs");
+if (!existsSync(serverEntry)) {
+  throw new Error(`Sites build is missing ${serverEntry}.`);
+}
+
+// vinext and Next.js generate incompatible route helper types in the same
+// directory. They are build artifacts, so remove them after the vinext build;
+// Next recreates its own versions during the normal validation build.
+await rm(join(".next", "types"), { recursive: true, force: true });
+
+console.log(`Sites build ready at ${serverEntry}`);

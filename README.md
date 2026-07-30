@@ -29,6 +29,12 @@ offline use. Validate the manifest, icons and offline fallback with:
 npm run validate
 ```
 
+Build the vinext server artifact used by the connected Sites host with:
+
+```bash
+npm run site:build
+```
+
 ## Android app
 
 The Android app is a Capacitor shell around the static export. Calculator

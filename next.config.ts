@@ -1,7 +1,9 @@
 import type { NextConfig } from "next";
 
+const isSitesBuild = process.env.VINEXT_BUILD === "1";
+
 const nextConfig: NextConfig = {
-  output: "export",
+  output: isSitesBuild ? undefined : "export",
   trailingSlash: true,
   poweredByHeader: false,
   reactStrictMode: true,

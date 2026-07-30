@@ -6,6 +6,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/generate-pwa-icons.mjs",
     "build": "next build && node scripts/prepare-dist.mjs",
+    "site:build": "node scripts/build-sites.mjs",
     "start": "next start",
     "android:sync": "npm run build && cap sync android",
     "android:apk": "node scripts/build-android.mjs",
@@ -33,15 +34,18 @@
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitejs/plugin-rsc": "^0.5.32",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "react-server-dom-webpack": "^19.2.8",
     "sharp": "^0.35.3",
     "typescript": "latest",
     "vitest": "latest"
   },
   "overrides": {
     "postcss": "^8.5.18",
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.3"
   },
   "engines": {
     "node": ">=22"
