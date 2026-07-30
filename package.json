@@ -4,15 +4,18 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-pwa-icons.mjs",
     "build": "next build && node scripts/prepare-dist.mjs",
     "start": "next start",
     "android:sync": "npm run build && cap sync android",
     "android:apk": "node scripts/build-android.mjs",
+    "android:release:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-release-signing.ps1",
     "android:open": "cap open android",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "validate": "npm run lint && npm run typecheck && npm test && npm run build"
+    "pwa:validate": "node scripts/validate-pwa.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run pwa:validate"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.2",
@@ -32,6 +35,7 @@
     "@types/react-dom": "latest",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "sharp": "^0.35.3",
     "typescript": "latest",
     "vitest": "latest"
   },

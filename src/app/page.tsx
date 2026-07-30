@@ -4,13 +4,20 @@ import {
   Calculator,
   CheckCircle2,
   ChevronRight,
+  Download,
   IndianRupee,
   LockKeyhole,
+  Smartphone,
   Sparkles,
   Zap
 } from "lucide-react";
 import { CalculatorCard } from "@/components/CalculatorCard";
+import { InstallAppButton } from "@/components/InstallAppButton";
 import { featuredCalculators } from "@/lib/registry";
+
+const apkDownloadUrl =
+  process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL ||
+  "https://github.com/codekapil087/ghar-energy-tools/releases/latest/download/ghar-energy-tools.apk";
 
 const faqs = [
   {
@@ -191,6 +198,49 @@ export default function HomePage() {
                 <p>Inputs stay in your browser and are never stored by us.</p>
               </div>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="section app-section">
+        <div className="container app-panel">
+          <div className="app-copy">
+            <span className="eyebrow">Free app · No app store needed</span>
+            <h2>Use every calculator from your home screen.</h2>
+            <p>
+              Install the lightweight web app for automatic updates and offline
+              access. Android users can also download our cryptographically
+              signed APK from the official release.
+            </p>
+            <div className="app-actions">
+              <InstallAppButton />
+              <a
+                className="button button-large button-outline"
+                href={apkDownloadUrl}
+                rel="noopener noreferrer"
+              >
+                <Download size={18} aria-hidden="true" />
+                Download Android APK
+              </a>
+            </div>
+            <p className="app-note">
+              <LockKeyhole size={16} aria-hidden="true" />
+              No login. Calculator inputs stay on your device.
+            </p>
+          </div>
+          <div className="app-phone" aria-hidden="true">
+            <div className="app-phone-screen">
+              <span className="app-phone-icon">
+                <Smartphone />
+              </span>
+              <strong>15 calculators</strong>
+              <span>Ready at home or on the go</span>
+              <div className="app-phone-bars">
+                <i />
+                <i />
+                <i />
+              </div>
+            </div>
           </div>
         </div>
       </section>

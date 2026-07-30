@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PwaRegistration } from "@/components/PwaRegistration";
 import "./globals.css";
 
 const siteUrl =
@@ -32,6 +33,20 @@ export const metadata: Metadata = {
     "AC electricity cost"
   ],
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png"
+      }
+    ]
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -61,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <body>
+        <PwaRegistration />
         {adsenseClient && (
           <Script
             id="adsense-script"

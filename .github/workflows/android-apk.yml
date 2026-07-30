@@ -6,7 +6,10 @@ on:
     paths:
       - "android/**"
       - "assets/**"
+      - "public/**"
       - "src/**"
+      - "scripts/generate-pwa-icons.mjs"
+      - "scripts/validate-pwa.mjs"
       - "scripts/build-android.mjs"
       - "capacitor.config.ts"
       - "next.config.ts"
@@ -17,7 +20,10 @@ on:
     paths:
       - "android/**"
       - "assets/**"
+      - "public/**"
       - "src/**"
+      - "scripts/generate-pwa-icons.mjs"
+      - "scripts/validate-pwa.mjs"
       - "scripts/build-android.mjs"
       - "capacitor.config.ts"
       - "next.config.ts"

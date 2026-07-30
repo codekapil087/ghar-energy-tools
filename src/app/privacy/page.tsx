@@ -12,7 +12,7 @@ export default function PrivacyPage() {
         <div className="page-intro">
           <span className="eyebrow">Privacy policy</span>
           <h1>Your calculator inputs stay with you.</h1>
-          <p>Last updated: 27 July 2026</p>
+          <p>Last updated: 30 July 2026</p>
         </div>
         <article className="long-form">
           <h2>Calculator data</h2>
@@ -40,6 +40,20 @@ export default function PrivacyPage() {
             settings and browser controls. Where consent is legally required, a
             compliant consent mechanism must be enabled before personalised
             advertising is shown.
+          </p>
+          <h2>Installed web app and offline storage</h2>
+          <p>
+            If you install the web app, your browser stores the application
+            shell and calculator pages on your device so they can open faster
+            and continue working offline. You can remove this cached data by
+            uninstalling the web app or clearing this site&apos;s browser data.
+          </p>
+          <h2>Android download</h2>
+          <p>
+            The Android APK is distributed through the official project
+            repository. The current app does not require an account, analytics
+            SDK or access to your calculator inputs. Android and the download
+            host may process standard security and download information.
           </p>
           <h2>Links to other websites</h2>
           <p>
