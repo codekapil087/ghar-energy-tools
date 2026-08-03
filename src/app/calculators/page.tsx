@@ -4,8 +4,7 @@ import { calculatorRegistry } from "@/lib/registry";
 
 export const metadata: Metadata = {
   title: "Free Home Energy Calculators",
-  description:
-    "Browse 15 free calculators for electricity bills, solar, inverters, batteries, ACs, EV charging and water heating."
+  description: `Browse ${calculatorRegistry.length} free calculators for household appliances, electricity bills, solar, backup power, cooling, EV charging and water heating.`
 };
 
 export default function CalculatorsPage() {
@@ -13,7 +12,7 @@ export default function CalculatorsPage() {
     <section className="page-section directory-page">
       <div className="container">
         <div className="page-intro page-intro-wide">
-          <span className="eyebrow">15 practical tools</span>
+          <span className="eyebrow">{calculatorRegistry.length} practical tools</span>
           <h1>Home energy, made easier to calculate.</h1>
           <p>
             Choose a tool, enter your own rates and see the assumptions behind

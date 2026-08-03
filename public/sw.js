@@ -1,4 +1,4 @@
-const CACHE_NAME = "ghar-energy-tools-v1";
+const CACHE_NAME = "ghar-energy-tools-v2";
 const APP_SHELL = [
   "/",
   "/calculators/",
@@ -11,6 +11,14 @@ const APP_SHELL = [
   "/icons/icon-512.png",
   "/tools/electricity-bill/",
   "/tools/appliance-cost/",
+  "/tools/ceiling-fan-cost/",
+  "/tools/refrigerator-cost/",
+  "/tools/water-pump-cost/",
+  "/tools/lighting-cost/",
+  "/tools/air-cooler-cost/",
+  "/tools/induction-cooktop-cost/",
+  "/tools/washing-machine-cost/",
+  "/tools/standby-power-cost/",
   "/tools/solar-system-size/",
   "/tools/solar-generation/",
   "/tools/solar-payback/",

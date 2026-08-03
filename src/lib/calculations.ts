@@ -1,4 +1,5 @@
 import type { CalculationResult } from "./types";
+import { getCalculator } from "./registry";
 
 export type CalculatorValues = Record<string, number>;
 
@@ -52,6 +53,185 @@ const applianceCost = (v: CalculatorValues): CalculationResult => {
     assumptions: [
       "Rated wattage is treated as steady consumption while the appliance is on.",
       "Cycling loads such as refrigerators and air conditioners may vary."
+    ]
+  };
+};
+
+const periodEnergyCost = (
+  watts: number,
+  multiplier: number,
+  hours: number,
+  days: number,
+  tariff: number
+) => {
+  const kwh = (watts * multiplier * hours * days) / 1000;
+  return { kwh, cost: kwh * tariff };
+};
+
+const equipmentPeriodResult = (
+  v: CalculatorValues,
+  options: {
+    countKey?: string;
+    headline: string;
+    summarySubject: string;
+    assumptions: string[];
+  }
+): CalculationResult => {
+  const { kwh, cost } = periodEnergyCost(
+    value(v, "watts"),
+    options.countKey ? value(v, options.countKey) : 1,
+    value(v, "hours"),
+    value(v, "days"),
+    value(v, "tariff")
+  );
+  return {
+    headline: options.headline,
+    primary: inr(cost),
+    summary: `${options.summarySubject} may use about ${number(kwh, 2)} kWh over ${number(value(v, "days"), 0)} days.`,
+    metrics: [
+      { label: "Energy for period", value: `${number(kwh, 2)} kWh` },
+      { label: "Average daily cost", value: inr(cost / Math.max(value(v, "days"), 1), 2) },
+      { label: "Annualised cost", value: inr((cost / Math.max(value(v, "days"), 1)) * 365) }
+    ],
+    assumptions: options.assumptions
+  };
+};
+
+const ceilingFanCost = (v: CalculatorValues): CalculationResult =>
+  equipmentPeriodResult(v, {
+    countKey: "count",
+    headline: "Estimated fan running cost",
+    summarySubject: "The entered fans",
+    assumptions: [
+      "Each fan is assumed to draw the entered wattage whenever it is on.",
+      "Speed setting, regulator type, motor condition and different fan schedules are not separately modelled."
+    ]
+  });
+
+const refrigeratorCost = (v: CalculatorValues): CalculationResult => {
+  const runningHours = 24 * fraction(v, "dutyCycle");
+  const { kwh, cost } = periodEnergyCost(
+    value(v, "watts"),
+    1,
+    runningHours,
+    value(v, "days"),
+    value(v, "tariff")
+  );
+  return {
+    headline: "Estimated refrigerator running cost",
+    primary: inr(cost),
+    summary: `At the entered ${pct(value(v, "dutyCycle"))} duty cycle, the refrigerator may use about ${number(kwh, 2)} kWh over ${number(value(v, "days"), 0)} days.`,
+    metrics: [
+      { label: "Energy for period", value: `${number(kwh, 2)} kWh` },
+      { label: "Equivalent run time/day", value: `${number(runningHours, 1)} hours` },
+      { label: "Annualised cost", value: inr((cost / Math.max(value(v, "days"), 1)) * 365) }
+    ],
+    assumptions: [
+      "Duty cycle is a user-entered estimate of compressor running time, not a built-in appliance claim.",
+      "Ambient temperature, door opening, defrost heaters, load and appliance condition can materially change consumption."
+    ]
+  };
+};
+
+const waterPumpCost = (v: CalculatorValues): CalculationResult =>
+  equipmentPeriodResult(v, {
+    countKey: "count",
+    headline: "Estimated water-pump running cost",
+    summarySubject: "The entered pumps",
+    assumptions: [
+      "Electrical input wattage is treated as steady while each pump runs.",
+      "Starting current, pump loading, head, flow, motor efficiency and control losses are not separately modelled."
+    ]
+  });
+
+const lightingCost = (v: CalculatorValues): CalculationResult =>
+  equipmentPeriodResult(v, {
+    countKey: "count",
+    headline: "Estimated lighting cost",
+    summarySubject: "The entered lights",
+    assumptions: [
+      "All lights in the group are assumed to have the same entered wattage and runtime.",
+      "Driver losses, dimming and different switching schedules are not separately modelled."
+    ]
+  });
+
+const airCoolerCost = (v: CalculatorValues): CalculationResult =>
+  equipmentPeriodResult(v, {
+    countKey: "count",
+    headline: "Estimated air-cooler running cost",
+    summarySubject: "The entered air coolers",
+    assumptions: [
+      "Fan and water-pump power are assumed to be included in the entered nameplate wattage.",
+      "Speed settings, pump cycling and different cooler schedules are not separately modelled."
+    ]
+  });
+
+const inductionCooktopCost = (v: CalculatorValues): CalculationResult => {
+  const effectiveWatts = value(v, "watts") * fraction(v, "powerPercent");
+  const { kwh, cost } = periodEnergyCost(
+    effectiveWatts,
+    1,
+    value(v, "hours"),
+    value(v, "days"),
+    value(v, "tariff")
+  );
+  return {
+    headline: "Estimated induction cooking cost",
+    primary: inr(cost),
+    summary: `The entered schedule may use about ${number(kwh, 2)} kWh over ${number(value(v, "days"), 0)} days.`,
+    metrics: [
+      { label: "Average input power", value: `${number(effectiveWatts, 0)} W` },
+      { label: "Energy for period", value: `${number(kwh, 2)} kWh` },
+      { label: "Annualised cost", value: inr((cost / Math.max(value(v, "days"), 1)) * 365) }
+    ],
+    assumptions: [
+      "Average power percentage is entered by you to represent power-level changes and cycling.",
+      "Cookware, recipe, heat losses, boost modes and idle time can change actual electricity use."
+    ]
+  };
+};
+
+const washingMachineCost = (v: CalculatorValues): CalculationResult => {
+  const kwh =
+    (value(v, "watts") * value(v, "cycleHours") * value(v, "cycles")) /
+    1000;
+  const cost = kwh * value(v, "tariff");
+  return {
+    headline: "Estimated washing-machine cost",
+    primary: inr(cost),
+    summary: `${number(value(v, "cycles"), 0)} cycles may use about ${number(kwh, 2)} kWh at the entered power and duration.`,
+    metrics: [
+      { label: "Energy per cycle", value: `${number(kwh / Math.max(value(v, "cycles"), 1), 2)} kWh` },
+      { label: "Energy for period", value: `${number(kwh, 2)} kWh` },
+      { label: "Cost per cycle", value: inr(cost / Math.max(value(v, "cycles"), 1), 2) }
+    ],
+    assumptions: [
+      "Rated wattage is treated as steady throughout the entered cycle duration.",
+      "Water heating, motor cycling, programme choice, load size and standby use can change actual consumption."
+    ]
+  };
+};
+
+const standbyPowerCost = (v: CalculatorValues): CalculationResult => {
+  const { kwh, cost } = periodEnergyCost(
+    value(v, "watts"),
+    1,
+    24,
+    value(v, "days"),
+    value(v, "tariff")
+  );
+  return {
+    headline: "Estimated standby power cost",
+    primary: inr(cost),
+    summary: `${number(value(v, "watts"), 1)} W left on standby may use about ${number(kwh, 2)} kWh over ${number(value(v, "days"), 0)} days.`,
+    metrics: [
+      { label: "Energy for period", value: `${number(kwh, 2)} kWh` },
+      { label: "Average daily cost", value: inr(cost / Math.max(value(v, "days"), 1), 2) },
+      { label: "Annualised cost", value: inr((cost / Math.max(value(v, "days"), 1)) * 365) }
+    ],
+    assumptions: [
+      "The entered total standby wattage is assumed constant for 24 hours per day.",
+      "Use measured standby power where possible; devices that fully switch off should not be included."
     ]
   };
 };
@@ -352,6 +532,14 @@ export const calculators: Record<
 > = {
   "electricity-bill": electricityBill,
   "appliance-cost": applianceCost,
+  "ceiling-fan-cost": ceilingFanCost,
+  "refrigerator-cost": refrigeratorCost,
+  "water-pump-cost": waterPumpCost,
+  "lighting-cost": lightingCost,
+  "air-cooler-cost": airCoolerCost,
+  "induction-cooktop-cost": inductionCooktopCost,
+  "washing-machine-cost": washingMachineCost,
+  "standby-power-cost": standbyPowerCost,
   "solar-system-size": solarSize,
   "solar-generation": solarGeneration,
   "solar-payback": solarPayback,
@@ -369,8 +557,16 @@ export const calculators: Record<
 
 export function calculate(slug: string, values: CalculatorValues) {
   const calculator = calculators[slug];
-  if (!calculator) {
+  const definition = getCalculator(slug);
+  if (!calculator || !definition) {
     throw new Error(`Unknown calculator: ${slug}`);
   }
-  return calculator(values);
+  const normalised = Object.fromEntries(
+    definition.fields.map((field) => {
+      const raw = values[field.key];
+      const safe = Number.isFinite(raw) ? raw : field.defaultValue;
+      return [field.key, Math.min(Math.max(safe, field.min), field.max)];
+    })
+  );
+  return calculator(normalised);
 }

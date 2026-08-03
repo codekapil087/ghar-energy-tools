@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { CalculatorCard } from "@/components/CalculatorCard";
 import { InstallAppButton } from "@/components/InstallAppButton";
-import { featuredCalculators } from "@/lib/registry";
+import { calculatorRegistry, featuredCalculators } from "@/lib/registry";
 
 const apkDownloadUrl =
   process.env.NEXT_PUBLIC_APK_DOWNLOAD_URL ||
@@ -149,7 +149,7 @@ export default function HomePage() {
               </p>
             </div>
             <Link href="/calculators" className="view-all">
-              View all 15 tools <ArrowRight size={17} />
+              View all {calculatorRegistry.length} tools <ArrowRight size={17} />
             </Link>
           </div>
           <div className="tool-grid featured-grid">
@@ -233,7 +233,7 @@ export default function HomePage() {
               <span className="app-phone-icon">
                 <Smartphone />
               </span>
-              <strong>15 calculators</strong>
+              <strong>{calculatorRegistry.length} calculators</strong>
               <span>Ready at home or on the go</span>
               <div className="app-phone-bars">
                 <i />
@@ -295,7 +295,7 @@ export default function HomePage() {
         <div className="container cta-inner">
           <div>
             <span className="eyebrow eyebrow-light">Ready when you are</span>
-            <h2>One bill. Fifteen useful ways to understand it.</h2>
+            <h2>One home. {calculatorRegistry.length} useful ways to understand its energy.</h2>
           </div>
           <Link className="button button-cream" href="/calculators">
             Find your calculator <ArrowRight size={18} />

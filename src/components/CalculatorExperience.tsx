@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { CheckCircle2, Info, RotateCcw, ShieldCheck } from "lucide-react";
-import type { CalculatorDefinition } from "@/lib/types";
+import type { CalculatorDefinition, FieldDefinition } from "@/lib/types";
 import { calculate } from "@/lib/calculations";
 
 export function CalculatorExperience({
@@ -13,19 +13,38 @@ export function CalculatorExperience({
   const defaults = useMemo(
     () =>
       Object.fromEntries(
-        calculator.fields.map((field) => [field.key, field.defaultValue])
+        calculator.fields.map((field) => [field.key, String(field.defaultValue)])
       ),
     [calculator]
   );
-  const [values, setValues] = useState<Record<string, number>>(defaults);
-  const result = calculate(calculator.slug, values);
+  const [values, setValues] = useState<Record<string, string>>(defaults);
+  const numericValues = Object.fromEntries(
+    calculator.fields.map((field) => {
+      const raw = values[field.key];
+      return [field.key, raw?.trim() === "" ? Number.NaN : Number(raw)];
+    })
+  );
+  const result = calculate(calculator.slug, numericValues);
+  const errors = Object.fromEntries(
+    calculator.fields.map((field) => [field.key, fieldError(field)])
+  );
 
   function updateValue(key: string, rawValue: string) {
-    const parsed = Number(rawValue);
     setValues((current) => ({
       ...current,
-      [key]: Number.isFinite(parsed) ? parsed : 0
+      [key]: rawValue
     }));
+  }
+
+  function fieldError(field: FieldDefinition) {
+    const raw = values[field.key];
+    if (!raw || raw.trim() === "") return "Enter a value.";
+    const parsed = Number(raw);
+    if (!Number.isFinite(parsed)) return "Enter a valid number.";
+    if (parsed < field.min || parsed > field.max) {
+      return `Use a value from ${field.min.toLocaleString("en-IN")} to ${field.max.toLocaleString("en-IN")}.`;
+    }
+    return "";
   }
 
   return (
@@ -51,7 +70,7 @@ export function CalculatorExperience({
                 {field.label}
                 {field.help && (
                   <span className="field-help" title={field.help}>
-                    <Info size={14} aria-label={field.help} />
+                    <Info size={14} aria-hidden="true" />
                   </span>
                 )}
               </span>
@@ -66,13 +85,20 @@ export function CalculatorExperience({
                   onChange={(event) =>
                     updateValue(field.key, event.currentTarget.value)
                   }
-                  aria-describedby={`${field.key}-range`}
+                  aria-describedby={`${field.key}-range${field.help ? ` ${field.key}-help` : ""}${errors[field.key] ? ` ${field.key}-error` : ""}`}
+                  aria-invalid={Boolean(errors[field.key])}
                 />
                 {field.unit && <span>{field.unit}</span>}
               </span>
               <small id={`${field.key}-range`}>
                 Range: {field.min.toLocaleString("en-IN")}–{field.max.toLocaleString("en-IN")}
               </small>
+              {field.help && <small id={`${field.key}-help`}>{field.help}</small>}
+              {errors[field.key] && (
+                <small className="field-error" id={`${field.key}-error`}>
+                  {errors[field.key]}
+                </small>
+              )}
             </label>
           ))}
         </div>

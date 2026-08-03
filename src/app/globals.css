@@ -1257,6 +1257,15 @@ button {
   font-size: 0.65rem;
 }
 
+.field .field-error {
+  color: #a3362d;
+  font-weight: 700;
+}
+
+.input-wrap:has(input[aria-invalid="true"]) {
+  border-color: #a3362d;
+}
+
 .privacy-note {
   display: flex;
   align-items: center;
