@@ -4,14 +4,23 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node scripts/generate-pwa-icons.mjs",
     "build": "next build && node scripts/prepare-dist.mjs",
+    "site:build": "node scripts/build-sites.mjs",
     "start": "next start",
+    "android:sync": "npm run build && cap sync android",
+    "android:apk": "node scripts/build-android.mjs",
+    "android:release:setup": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/setup-release-signing.ps1",
+    "android:open": "cap open android",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "validate": "npm run lint && npm run typecheck && npm test && npm run build"
+    "pwa:validate": "node scripts/validate-pwa.mjs",
+    "validate": "npm run lint && npm run typecheck && npm test && npm run build && npm run pwa:validate"
   },
   "dependencies": {
+    "@capacitor/android": "^8.4.2",
+    "@capacitor/core": "^8.4.2",
     "@vinext/cloudflare": "^1.0.0-beta.4",
     "lucide-react": "latest",
     "next": "latest",
@@ -21,19 +30,26 @@
     "vite": "^8.1.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "^8.4.2",
+    "@cloudflare/vite-plugin": "^1.48.0",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
+    "@vitejs/plugin-react": "^6.0.5",
+    "@vitejs/plugin-rsc": "^0.5.32",
     "eslint": "latest",
     "eslint-config-next": "latest",
+    "react-server-dom-webpack": "^19.2.8",
+    "sharp": "^0.35.3",
     "typescript": "latest",
     "vitest": "latest"
   },
   "overrides": {
     "postcss": "^8.5.18",
-    "sharp": "^0.35.0"
+    "sharp": "^0.35.3"
   },
   "engines": {
     "node": ">=22"
-  }
+  },
+  "type": "module"
 }

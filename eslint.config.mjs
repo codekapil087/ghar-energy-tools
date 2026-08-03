@@ -10,6 +10,9 @@ export default defineConfig([
     "node_modules/**",
     "coverage/**",
     "dist/**",
-    "out/**"
+    "out/**",
+    ".wrangler/**",
+    "android/app/src/main/assets/**",
+    "android/**/build/**"
   ])
 ]);

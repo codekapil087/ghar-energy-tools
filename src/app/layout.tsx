@@ -1,13 +1,21 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { PwaRegistration } from "@/components/PwaRegistration";
 import "./globals.css";
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, "") ||
   "http://localhost:3000";
 const adsenseClient = process.env.NEXT_PUBLIC_ADSENSE_CLIENT;
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#0f5132"
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,6 +33,20 @@ export const metadata: Metadata = {
     "AC electricity cost"
   ],
   alternates: { canonical: "/" },
+  manifest: "/manifest.webmanifest",
+  icons: {
+    icon: [
+      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }
+    ],
+    apple: [
+      {
+        url: "/icons/apple-touch-icon.png",
+        sizes: "180x180",
+        type: "image/png"
+      }
+    ]
+  },
   openGraph: {
     type: "website",
     locale: "en_IN",
@@ -37,6 +59,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Ghar Energy Tools",
     description: "Free home-energy calculators made for India."
+  },
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "default",
+    title: "Ghar Energy Tools"
+  },
+  formatDetection: {
+    telephone: false
   }
 };
 
@@ -46,6 +76,7 @@ export default function RootLayout({
   return (
     <html lang="en-IN">
       <body>
+        <PwaRegistration />
         {adsenseClient && (
           <Script
             id="adsense-script"

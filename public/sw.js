@@ -1,0 +1,103 @@
+const CACHE_NAME = "ghar-energy-tools-v1";
+const APP_SHELL = [
+  "/",
+  "/calculators/",
+  "/download/",
+  "/offline/",
+  "/privacy/",
+  "/disclaimer/",
+  "/methodology/",
+  "/icons/icon-192.png",
+  "/icons/icon-512.png",
+  "/tools/electricity-bill/",
+  "/tools/appliance-cost/",
+  "/tools/solar-system-size/",
+  "/tools/solar-generation/",
+  "/tools/solar-payback/",
+  "/tools/rooftop-solar-area/",
+  "/tools/solar-subsidy/",
+  "/tools/inverter-va/",
+  "/tools/battery-capacity/",
+  "/tools/battery-backup/",
+  "/tools/ac-tonnage/",
+  "/tools/ac-running-cost/",
+  "/tools/ev-charging-cost/",
+  "/tools/geyser-cost/",
+  "/tools/solar-inverter-generator/"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches
+      .open(CACHE_NAME)
+      .then((cache) =>
+        Promise.allSettled(
+          APP_SHELL.map((path) =>
+            cache.add(new Request(path, { cache: "reload" }))
+          )
+        )
+      )
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter((key) => key !== CACHE_NAME)
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+
+  if (request.method !== "GET" || url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(async () => {
+          return (
+            (await caches.match(request)) ||
+            (await caches.match("/offline/")) ||
+            Response.error()
+          );
+        })
+    );
+    return;
+  }
+
+  event.respondWith(
+    caches.match(request).then((cached) => {
+      const fetched = fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        })
+        .catch(() => cached || Response.error());
+
+      return cached || fetched;
+    })
+  );
+});
