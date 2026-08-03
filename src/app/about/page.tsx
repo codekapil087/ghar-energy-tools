@@ -61,7 +61,7 @@ export default function AboutPage() {
         <div className="next-banner">
           <div>
             <span className="eyebrow eyebrow-light">Explore the library</span>
-            <h2>Fifteen tools, one transparent approach.</h2>
+            <h2>Twenty-three tools, one transparent approach.</h2>
           </div>
           <Link href="/calculators" className="button button-cream">
             View calculators <ArrowRight size={17} />

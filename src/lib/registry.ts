@@ -37,6 +37,138 @@ export const calculatorRegistry: CalculatorDefinition[] = [
     ]
   },
   {
+    slug: "ceiling-fan-cost",
+    title: "Ceiling Fan Electricity Cost Calculator",
+    shortTitle: "Ceiling fan cost",
+    category: "Electricity",
+    icon: "wind",
+    description: "Estimate ceiling fan electricity use and cost from your own fan ratings and routine.",
+    intro: "Add the number of fans you use, their nameplate wattage and your actual daily runtime to estimate energy and cost.",
+    formulaNote: "Energy (kWh) = fan watts × number of fans × hours per day × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Power per fan", unit: "W", defaultValue: 75, min: 1, max: 500, step: 1, help: "Example only. Replace 75 W with the rating on your fan or manual." },
+      { key: "count", label: "Fans used", unit: "fans", defaultValue: 3, min: 1, max: 100, step: 1, help: "Example only. Enter the number of fans with similar power and usage." },
+      { key: "hours", label: "Use per day", unit: "hours", defaultValue: 8, min: 0, max: 24, step: 0.25, help: "Example only. Enter your average daily runtime." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Use 30 for a typical month or choose another billing period." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "refrigerator-cost",
+    title: "Refrigerator Electricity Cost Calculator",
+    shortTitle: "Refrigerator cost",
+    category: "Electricity",
+    icon: "snowflake",
+    description: "Estimate refrigerator running cost with a user-entered wattage and duty cycle.",
+    intro: "Model a refrigerator that cycles on and off by entering its rated power, estimated running share and your electricity tariff.",
+    formulaNote: "Energy (kWh) = rated watts × 24 hours × duty-cycle percentage × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Rated running power", unit: "W", defaultValue: 150, min: 1, max: 3000, step: 1, help: "Example only. Replace 150 W with the appliance nameplate or manual value." },
+      { key: "dutyCycle", label: "Estimated duty cycle", unit: "%", defaultValue: 35, min: 1, max: 100, step: 1, help: "Example only. This is the share of time the compressor is assumed to run." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the length of the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "water-pump-cost",
+    title: "Water Pump Running Cost Calculator",
+    shortTitle: "Water pump cost",
+    category: "Electricity",
+    icon: "droplets",
+    description: "Estimate water-pump electricity cost from rated power, quantity and operating time.",
+    intro: "Use the motor input wattage and actual pumping schedule to estimate the energy used over your chosen period.",
+    formulaNote: "Energy (kWh) = pump watts × number of pumps × hours per day × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Input power per pump", unit: "W", defaultValue: 750, min: 1, max: 50000, step: 10, help: "Example only. Use electrical input power, not water output or horsepower alone." },
+      { key: "count", label: "Pumps used", unit: "pumps", defaultValue: 1, min: 1, max: 50, step: 1, help: "Example only. Group only pumps with similar power and runtime." },
+      { key: "hours", label: "Run time per day", unit: "hours", defaultValue: 1, min: 0, max: 24, step: 0.1, help: "Example only. Enter the average total runtime per day." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "lighting-cost",
+    title: "Lighting Electricity Cost Calculator",
+    shortTitle: "Lighting cost",
+    category: "Electricity",
+    icon: "sun",
+    description: "Estimate the electricity cost of a group of lamps using your wattage and schedule.",
+    intro: "Calculate one group of similar bulbs or fixtures at a time using their rated wattage, count and daily runtime.",
+    formulaNote: "Energy (kWh) = watts per light × number of lights × hours per day × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Power per light", unit: "W", defaultValue: 9, min: 0.1, max: 2000, step: 0.1, help: "Example only. Replace 9 W with the rating printed on the lamp or fixture." },
+      { key: "count", label: "Lights used", unit: "lights", defaultValue: 10, min: 1, max: 1000, step: 1, help: "Example only. Enter the number of similar lights." },
+      { key: "hours", label: "Use per day", unit: "hours", defaultValue: 5, min: 0, max: 24, step: 0.25, help: "Example only. Enter average daily runtime." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "air-cooler-cost",
+    title: "Air Cooler Running Cost Calculator",
+    shortTitle: "Air cooler cost",
+    category: "Cooling",
+    icon: "wind",
+    description: "Estimate air-cooler electricity use and cost from its input power and your usage.",
+    intro: "Enter the power printed on the cooler, how many units run and the hours they operate during your chosen period.",
+    formulaNote: "Energy (kWh) = cooler watts × number of coolers × hours per day × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Power per cooler", unit: "W", defaultValue: 200, min: 1, max: 5000, step: 1, help: "Example only. Replace 200 W with the input power on your cooler." },
+      { key: "count", label: "Coolers used", unit: "coolers", defaultValue: 1, min: 1, max: 50, step: 1, help: "Example only. Group coolers only if their power and runtime are similar." },
+      { key: "hours", label: "Use per day", unit: "hours", defaultValue: 8, min: 0, max: 24, step: 0.25, help: "Example only. Enter average daily runtime." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "induction-cooktop-cost",
+    title: "Induction Cooktop Cost Calculator",
+    shortTitle: "Induction cooktop cost",
+    category: "EV & heating",
+    icon: "plug",
+    description: "Estimate induction-cooktop cost using rated power, average power setting and cooking time.",
+    intro: "Account for cooking below full power by entering an average power percentage along with your daily cooking time.",
+    formulaNote: "Energy (kWh) = rated watts × average-power percentage × hours per day × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Cooktop rated power", unit: "W", defaultValue: 1800, min: 1, max: 10000, step: 10, help: "Example only. Replace 1,800 W with the rating on your cooktop." },
+      { key: "powerPercent", label: "Average power setting", unit: "%", defaultValue: 60, min: 1, max: 100, step: 1, help: "Example only. Estimate the average share of full rated power used while cooking." },
+      { key: "hours", label: "Cooking time per day", unit: "hours", defaultValue: 1.5, min: 0, max: 24, step: 0.1, help: "Example only. Enter total daily cooking time." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "washing-machine-cost",
+    title: "Washing Machine Electricity Cost Calculator",
+    shortTitle: "Washing machine cost",
+    category: "Electricity",
+    icon: "droplets",
+    description: "Estimate washing-machine electricity cost from power, cycle duration and cycle count.",
+    intro: "Use the machine's input power and your actual programme duration and number of cycles for the selected period.",
+    formulaNote: "Energy (kWh) = machine watts × cycle duration in hours × number of cycles ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Machine input power", unit: "W", defaultValue: 500, min: 1, max: 10000, step: 10, help: "Example only. Use the rated input power; heated programmes can draw more." },
+      { key: "cycleHours", label: "Cycle duration", unit: "hours", defaultValue: 1, min: 0.05, max: 24, step: 0.05, help: "Example only. Enter the duration of the programme you normally use." },
+      { key: "cycles", label: "Cycles in period", unit: "cycles", defaultValue: 20, min: 0, max: 1000, step: 1, help: "Example only. Enter your cycle count for the selected period." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
+    slug: "standby-power-cost",
+    title: "Appliance Standby Power Cost Calculator",
+    shortTitle: "Standby power cost",
+    category: "Electricity",
+    icon: "clock",
+    description: "Estimate the always-on electricity cost of appliances left in standby mode.",
+    intro: "Add the measured or labelled standby wattage of always-connected devices, then enter your tariff and time period.",
+    formulaNote: "Energy (kWh) = total standby watts × 24 hours × days ÷ 1,000; cost = energy × tariff.",
+    fields: [
+      { key: "watts", label: "Total standby power", unit: "W", defaultValue: 25, min: 0, max: 10000, step: 0.1, help: "Example only. Add measured standby watts for all devices you want to include." },
+      { key: "days", label: "Days in period", unit: "days", defaultValue: 30, min: 1, max: 366, step: 1, help: "Example only. Enter the period you want to estimate." },
+      { key: "tariff", label: "Electricity tariff", unit: "INR/kWh", defaultValue: 8, min: 0, max: 100, step: 0.1, help: "Example only. Use the effective tariff from a recent bill." }
+    ]
+  },
+  {
     slug: "solar-system-size",
     title: "Solar System Size Calculator",
     shortTitle: "Solar system size",

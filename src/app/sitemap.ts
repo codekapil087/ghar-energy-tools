@@ -21,13 +21,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...staticRoutes.map((route) => ({
       url: `${base}${route}`,
-      lastModified: new Date("2026-07-27"),
+      lastModified: new Date("2026-08-03"),
       changeFrequency: route === "" ? ("weekly" as const) : ("monthly" as const),
       priority: route === "" ? 1 : 0.7
     })),
     ...calculatorRegistry.map((calculator) => ({
       url: `${base}/tools/${calculator.slug}`,
-      lastModified: new Date("2026-07-27"),
+      lastModified: new Date("2026-08-03"),
       changeFrequency: "monthly" as const,
       priority: 0.8
     }))

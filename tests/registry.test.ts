@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { calculatorRegistry } from "@/lib/registry";
 
 describe("calculator registry", () => {
-  it("contains 15 unique tools", () => {
-    expect(calculatorRegistry).toHaveLength(15);
-    expect(new Set(calculatorRegistry.map((item) => item.slug)).size).toBe(15);
+  it("contains 23 unique tools", () => {
+    expect(calculatorRegistry).toHaveLength(23);
+    expect(new Set(calculatorRegistry.map((item) => item.slug)).size).toBe(23);
   });
 
   it("provides usable fields and content for every tool", () => {
