@@ -57,12 +57,21 @@ export const metadata: Metadata = {
     siteName: "Ghar Energy Tools",
     title: "Ghar Energy Tools — Make every unit count",
     description:
-      "Private, practical home-energy calculators for Indian households."
+      "Private, practical home-energy calculators for Indian households.",
+    images: [
+      {
+        url: `${siteUrl}/og.png`,
+        width: 1748,
+        height: 910,
+        alt: "Ghar Energy Tools with an energy-efficient home, rooftop solar and a household energy dashboard"
+      }
+    ]
   },
   twitter: {
     card: "summary_large_image",
     title: "Ghar Energy Tools",
-    description: "Free home-energy calculators made for India."
+    description: "Free home-energy calculators made for India.",
+    images: [`${siteUrl}/og.png`]
   },
   appleWebApp: {
     capable: true,

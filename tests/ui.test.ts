@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   getNextTheme,
@@ -69,5 +69,11 @@ describe("registry-driven presentation", () => {
     const loading = readFileSync("src/app/loading.tsx", "utf8");
     expect(loading).toContain("<Skeleton");
     expect(loading).not.toContain("setTimeout");
+  });
+
+  it("ships a site-specific social preview", () => {
+    const layout = readFileSync("src/app/layout.tsx", "utf8");
+    expect(layout).toContain("`${siteUrl}/og.png`");
+    expect(statSync("public/og.png").size).toBeGreaterThan(100_000);
   });
 });
