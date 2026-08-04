@@ -13,6 +13,24 @@ Every generated calculator route is included in the static sitemap. The service
 worker app shell explicitly precaches each calculator route so the forms and
 their client-side formulas remain available offline after installation.
 
+## FAQ knowledge base
+
+The 200 home-energy FAQs live in the typed registry at `src/lib/faqs.ts`.
+Category definitions declare the required allocation, while compact content
+seeds are expanded into complete `FaqDefinition` objects with unique slugs,
+keywords, sort order, optional safety notes and validated calculator links.
+
+The `/faqs` route is a server component. It emits page metadata and FAQPage
+structured data from the same registry passed to the interactive directory.
+Only `FaqDirectory` hydrates for search, category filters and accordion state.
+The FAQ route is part of the sitemap and service-worker app shell.
+
+When adding or editing an FAQ, keep its answer between 60 and 140 words, retain
+the declared category allocation and avoid hard-coded changing tariffs, policy
+rates or savings claims. Review time-sensitive statements against current
+manufacturer, utility or official guidance. Any related calculator slug must
+already exist in `src/lib/registry.ts`.
+
 There is no database, calculation API, authentication system, paid API or runtime AI dependency. Calculator inputs and results stay in the visitor's browser.
 
 Advertising code is dormant unless the required public environment variables are configured. Ad slots render after results and away from form controls.
