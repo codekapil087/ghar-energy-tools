@@ -34,3 +34,13 @@ already exist in `src/lib/registry.ts`.
 There is no database, calculation API, authentication system, paid API or runtime AI dependency. Calculator inputs and results stay in the visitor's browser.
 
 Advertising code is dormant unless the required public environment variables are configured. Ad slots render after results and away from form controls.
+
+## Interface system
+
+- The visual system is defined with CSS custom properties in `src/app/globals.css` and supports complete light and dark themes.
+- `src/lib/ui.ts` contains pure theme-resolution and active-navigation helpers so preference behaviour can be tested without browser state.
+- The inline theme initialisation in the root layout resolves the stored preference before the interface paints, reducing theme flash.
+- Only interactive controls are hydrated: the responsive header, theme toggle, calculator experiences, searchable directories and install control.
+- Decorative parallax and fluid motion use progressive CSS and are disabled when `prefers-reduced-motion` is active.
+- `src/app/loading.tsx` is the genuine route loading boundary; its skeletons reserve stable space and do not introduce artificial delays.
+- Glass, clay and neomorphic treatments are decorative layers. Labels, state, focus and calculator explanations remain semantic and readable without them.

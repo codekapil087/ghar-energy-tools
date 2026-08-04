@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpenCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpenCheck, CheckCircle2, ShieldCheck, WifiOff } from "lucide-react";
 import { AdSlot } from "@/components/AdSlot";
 import { CalculatorExperience } from "@/components/CalculatorExperience";
 import { ToolIcon } from "@/components/ToolIcon";
@@ -74,6 +74,11 @@ export default async function CalculatorPage({ params }: PageProps) {
               <span className="eyebrow">{calculator.category}</span>
               <h1>{calculator.title}</h1>
               <p>{calculator.intro}</p>
+              <div className="tool-hero-badges" aria-label="Calculator features">
+                <span><CheckCircle2 size={15} aria-hidden="true" /> Formula shown</span>
+                <span><ShieldCheck size={15} aria-hidden="true" /> Browser-only inputs</span>
+                <span><WifiOff size={15} aria-hidden="true" /> Offline ready</span>
+              </div>
             </div>
           </div>
         </div>

@@ -8,7 +8,8 @@ import {
   ChevronsDown,
   ChevronsUp,
   Search,
-  ShieldAlert
+  ShieldAlert,
+  RotateCcw
 } from "lucide-react";
 import type { FaqCategorySlug, FaqDefinition } from "@/lib/faqs";
 
@@ -54,6 +55,7 @@ export function FaqDirectory({
   }, [categories, category, faqs, query]);
   const allVisibleExpanded =
     filtered.length > 0 && filtered.every((faq) => expanded.has(faq.slug));
+  const hasFilters = category !== "all" || query.trim().length > 0;
 
   function toggleFaq(slug: string) {
     setExpanded((current) => {
@@ -79,14 +81,16 @@ export function FaqDirectory({
     <div className="faq-directory">
       <div className="faq-controls">
         <label className="faq-search">
-          <span className="sr-only">Search energy FAQs</span>
-          <Search size={18} aria-hidden="true" />
-          <input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.currentTarget.value)}
-            placeholder="Search questions, answers or topics"
-          />
+          <span className="faq-search-label">Search energy FAQs</span>
+          <span className="faq-search-input">
+            <Search size={18} aria-hidden="true" />
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.currentTarget.value)}
+              placeholder="Search questions, answers or topics"
+            />
+          </span>
         </label>
         <div className="faq-category-list" aria-label="Filter FAQs by category">
           <button
@@ -128,6 +132,18 @@ export function FaqDirectory({
           )}
           {allVisibleExpanded ? "Collapse visible" : "Expand visible"}
         </button>
+        {hasFilters && (
+          <button
+            type="button"
+            className="faq-expand-button"
+            onClick={() => {
+              setCategory("all");
+              setQuery("");
+            }}
+          >
+            <RotateCcw size={16} aria-hidden="true" /> Clear filters
+          </button>
+        )}
       </div>
 
       {filtered.length === 0 ? (
