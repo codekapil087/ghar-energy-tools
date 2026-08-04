@@ -20,4 +20,9 @@ describe("calculator offline shell", () => {
       expect(serviceWorker).toContain(`"${route}"`);
     }
   });
+
+  it("precaches the FAQ directory", () => {
+    const serviceWorker = readFileSync("public/sw.js", "utf8");
+    expect(serviceWorker).toContain('"/faqs/"');
+  });
 });

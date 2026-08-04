@@ -32,3 +32,16 @@ All appliance-cost tools use replaceable example inputs. Visitors should enter
 nameplate or measured wattage, their own usage schedule and the effective tariff
 from a recent bill. Results show the formula and limitations and are planning
 estimates rather than appliance performance claims.
+
+## Home-energy FAQs
+
+The product also includes one searchable directory of exactly 200 original
+home-energy FAQs across 20 categories. Topics cover bills, audits, fans,
+cooling, refrigeration, lighting, pumps, water heating, cooking, laundry,
+standby power, inverters, batteries, rooftop solar, EV charging, renters,
+seasonal use, safety and the Ghar Energy Tools experience.
+
+FAQ answers are general educational guidance. They do not contain universal
+tariffs, guaranteed savings, changing subsidy values or professional design
+instructions. Electrical, battery, EV, pump, water-heating and rooftop work is
+directed to appropriately qualified professionals where safety is involved.

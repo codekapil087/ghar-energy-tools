@@ -24,6 +24,7 @@ export function Footer() {
         </div>
         <div>
           <h2>Learn</h2>
+          <Link href="/faqs">Energy FAQs</Link>
           <Link href="/guides/reduce-electricity-bill">Energy-saving guide</Link>
           <Link href="/download">Install the app</Link>
           <Link href="/methodology">Methodology</Link>
