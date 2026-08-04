@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { BrandMark } from "./BrandMark";
+import { calculatorRegistry } from "@/lib/registry";
+import { faqRegistry } from "@/lib/faqs";
 
 export function Footer() {
   return (
@@ -11,9 +13,14 @@ export function Footer() {
             <span>Ghar Energy Tools</span>
           </Link>
           <p>
-            Clear, practical home-energy calculators for India. Free to use,
-            private by design.
+            {calculatorRegistry.length} practical calculators and {faqRegistry.length}
+            {" "}plain-language answers for better household energy decisions.
           </p>
+          <div className="footer-trust">
+            <span>No account</span>
+            <span>Works offline</span>
+            <span>Private by design</span>
+          </div>
         </div>
         <div>
           <h2>Tools</h2>
@@ -39,7 +46,7 @@ export function Footer() {
       </div>
       <div className="container footer-base">
         <span>© {new Date().getFullYear()} Ghar Energy Tools</span>
-        <span>Made for informed household decisions.</span>
+        <span>Made for informed household decisions in India.</span>
       </div>
     </footer>
   );

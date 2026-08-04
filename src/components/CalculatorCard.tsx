@@ -4,14 +4,23 @@ import type { CalculatorDefinition } from "@/lib/types";
 import { ToolIcon } from "./ToolIcon";
 
 export function CalculatorCard({
-  calculator
+  calculator,
+  priority = false
 }: {
   calculator: CalculatorDefinition;
+  priority?: boolean;
 }) {
   return (
-    <Link href={`/tools/${calculator.slug}`} className="tool-card">
-      <span className="tool-card-icon">
-        <ToolIcon name={calculator.icon} />
+    <Link
+      href={`/tools/${calculator.slug}`}
+      className={priority ? "tool-card tool-card-priority" : "tool-card"}
+      aria-label={`${calculator.title}. Available now.`}
+    >
+      <span className="tool-card-topline">
+        <span className="tool-card-icon">
+          <ToolIcon name={calculator.icon} />
+        </span>
+        <span className="tool-card-status">Available now</span>
       </span>
       <span className="tool-card-category">{calculator.category}</span>
       <h3>{calculator.shortTitle}</h3>

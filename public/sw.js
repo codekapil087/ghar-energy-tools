@@ -1,4 +1,4 @@
-const CACHE_NAME = "ghar-energy-tools-v3";
+const CACHE_NAME = "ghar-energy-tools-v4";
 const APP_SHELL = [
   "/",
   "/calculators/",

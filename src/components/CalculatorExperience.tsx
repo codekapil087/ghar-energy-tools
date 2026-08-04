@@ -108,7 +108,12 @@ export function CalculatorExperience({
         </div>
       </div>
 
-      <section className="result-card" aria-live="polite">
+      <section
+        className="result-card"
+        aria-live="polite"
+        aria-atomic="true"
+        data-valid={Object.values(errors).every((error) => !error)}
+      >
         <span className="eyebrow eyebrow-light">Your estimate</span>
         <p className="result-label">{result.headline}</p>
         <p className="result-primary">{result.primary}</p>

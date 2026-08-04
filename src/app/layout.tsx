@@ -3,6 +3,7 @@ import Script from "next/script";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PwaRegistration } from "@/components/PwaRegistration";
+import { themeInitialisationScript } from "@/lib/ui";
 import "./globals.css";
 
 const siteUrl =
@@ -14,7 +15,10 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0f5132"
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f2e8" },
+    { media: "(prefers-color-scheme: dark)", color: "#071a16" }
+  ]
 };
 
 export const metadata: Metadata = {
@@ -74,7 +78,13 @@ export default function RootLayout({
   children
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-IN">
+    <html lang="en-IN" suppressHydrationWarning>
+      <head>
+        <script
+          id="theme-initialisation"
+          dangerouslySetInnerHTML={{ __html: themeInitialisationScript }}
+        />
+      </head>
       <body>
         <PwaRegistration />
         {adsenseClient && (

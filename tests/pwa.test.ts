@@ -25,4 +25,9 @@ describe("calculator offline shell", () => {
     const serviceWorker = readFileSync("public/sw.js", "utf8");
     expect(serviceWorker).toContain('"/faqs/"');
   });
+
+  it("increments the cache when the visual shell changes", () => {
+    const serviceWorker = readFileSync("public/sw.js", "utf8");
+    expect(serviceWorker).toContain('CACHE_NAME = "ghar-energy-tools-v4"');
+  });
 });

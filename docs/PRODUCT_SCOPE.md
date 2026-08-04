@@ -45,3 +45,11 @@ FAQ answers are general educational guidance. They do not contain universal
 tariffs, guaranteed savings, changing subsidy values or professional design
 instructions. Electrical, battery, EV, pump, water-heating and rooftop work is
 directed to appropriately qualified professionals where safety is involved.
+
+## Interface principles
+
+- Use the solar-glass visual language consistently across the homepage, directories, calculators, FAQs and installation pages.
+- Support a stored device-local theme preference, accessible mobile navigation, strong focus states and reduced motion.
+- Keep animated gradients, parallax and hover transforms decorative and respect reduced-motion preferences.
+- Keep advertising visually separate from navigation, calculator controls and results with reserved layout space.
+- Do not show fake skeleton delays; loading placeholders belong only to genuine route loading boundaries.
